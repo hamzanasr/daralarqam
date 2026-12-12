@@ -163,13 +163,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,40px)}
 .card h3{font-size:22px;font-weight:700;margin-bottom:6px}
 .card > p{color:var(--muted)}
-.addr{display:flex;gap:16px;align-items:center;margin-top:24px;padding:20px;border-radius:var(--r);background:var(--bg-alt)}
-.addr .dot{width:48px;height:48px;border-radius:14px;background:var(--wine);color:#fff}
-.addr b{display:block;font-size:18px;line-height:1.4}
-.addr span span{color:var(--muted)}
-.card .btn{margin-top:24px}
-.map-pic{margin-top:24px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/7}
-.map-pic img{width:100%;height:100%;object-fit:cover}
+.branches{display:grid;gap:10px;margin-top:22px}
+.branch{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r);background:var(--bg-alt);border:1.5px solid transparent;cursor:pointer;transition:border-color .2s,background-color .2s}
+.branch:hover{background:var(--wine-50)}
+.branch[aria-pressed=true]{background:#fff;border-color:var(--wine)}
+.branch .dot{width:46px;height:46px;border-radius:14px;background:var(--wine-50);color:var(--wine);transition:background-color .2s,color .2s}
+.branch[aria-pressed=true] .dot{background:var(--wine);color:#fff}
+.branch:nth-child(2) .dot{background:var(--gold-50);color:var(--gold-700)}
+.branch:nth-child(2)[aria-pressed=true] .dot{background:var(--gold);color:var(--wine-900)}
+.branch-txt b{display:block;font-size:17px;line-height:1.4}
+.branch-txt span{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.dir{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:var(--wine);color:#fff;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background-color .2s}
+.dir:hover{background:var(--wine-700)}
+.dir .ico{width:16px;height:16px}
+.map{margin-top:16px;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:var(--bg-alt)}
+.map iframe{display:block;width:100%;height:100%;border:0}
 .socials{display:grid;gap:10px;margin-top:20px}
 .soc{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--line);transition:border-color .2s,background-color .2s,transform .2s var(--ease)}
 .soc:hover{border-color:var(--wine-100);background:var(--wine-50);transform:translateX(-3px)}
@@ -227,6 +235,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   .float-b{display:none}
   .grid4,.pay-grid{grid-template-columns:1fr}
   .pay-grid{gap:12px}
+  .branch{flex-wrap:wrap}
+  .dir{flex:1 1 100%;justify-content:center;margin-inline-start:0}
+  .map{aspect-ratio:4/3.4}
   .wallet{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 10px;padding:16px}
   .wallet-num{font-size:22px}
   .copy{grid-column:1/-1;height:40px}
@@ -234,7 +245,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 }
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"School","name":"مدارس دار الأرقم الأهلية","alternateName":"Dar Al-Arkam School","url":"https://hamzanasr.github.io/daralarqam/","logo":"https://hamzanasr.github.io/daralarqam/img/icon-512.png","image":"https://hamzanasr.github.io/daralarqam/img/og.jpg","address":{"@type":"PostalAddress","streetAddress":"بيت بوس – جولة سد كمران","addressLocality":"صنعاء","addressCountry":"YE"},"sameAs":["https://www.facebook.com/share/1A8s54tuJy/","https://instagram.com/daralarqamsschool","https://youtube.com/@daralarqamsschool","https://x.com/Darar2008Mdars","https://www.tiktok.com/@daralkokhmn"]}
+{"@context":"https://schema.org","@type":"School","name":"مدارس دار الأرقم الأهلية","alternateName":"Dar Al-Arkam School","url":"https://hamzanasr.github.io/daralarqam/","logo":"https://hamzanasr.github.io/daralarqam/img/icon-512.png","image":"https://hamzanasr.github.io/daralarqam/img/og.jpg","address":{"@type":"PostalAddress","streetAddress":"بيت بوس – جولة سد كمران","addressLocality":"صنعاء","addressCountry":"YE"},"department":[{"@type":"School","name":"مدارس دار الأرقم الأهلية – قسم البنات","hasMap":"https://maps.app.goo.gl/q6C5baMPFaGnXmRt5","geo":{"@type":"GeoCoordinates","latitude":15.2761885,"longitude":44.2057537}},{"@type":"School","name":"مدارس دار الأرقم الأهلية – قسم البنين","hasMap":"https://maps.app.goo.gl/LySQMSwA63SnqKcG6","geo":{"@type":"GeoCoordinates","latitude":15.2756952,"longitude":44.2089207}}],"sameAs":["https://www.facebook.com/share/1A8s54tuJy/","https://instagram.com/daralarqamsschool","https://youtube.com/@daralarqamsschool","https://x.com/Darar2008Mdars","https://www.tiktok.com/@daralkokhmn"]}
 </script>
 </head>
 <body>
@@ -281,7 +292,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
         <p class="hero-lead rv" style="--d:2">تعليم عالي الجودة بإشراف تربوي متكامل، في بيئة آمنة تجمع بين العلم والقيم، لأبنائكم وبناتكم.</p>
         <div class="hero-cta rv" style="--d:3">
           <a class="btn btn-primary" href="#pay"><svg class="ico"><use href="#i-wallet"/></svg>أرقام دفع الرسوم</a>
-          <a class="btn btn-ghost" href="#contact"><svg class="ico"><use href="#i-pin"/></svg>موقع المدرسة</a>
+          <a class="btn btn-ghost" href="#contact"><svg class="ico"><use href="#i-pin"/></svg>مواقع الفروع</a>
         </div>
         <div class="facts rv" style="--d:4">
           <div class="fact"><span class="dot"><svg class="ico"><use href="#i-book"/></svg></span><span><b>تعليم متميز</b><small>عناية ومتابعة مستمرة</small></span></div>
@@ -317,7 +328,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     <div class="wrap about">
       <div class="collage rv">
         <img class="c1" src="img/girls-550.webp" srcset="img/girls-420.webp 420w, img/girls-550.webp 550w" sizes="(max-width: 900px) 50vw, 300px" width="550" height="642" alt="طالبتان من مدارس دار الأرقم في الفصل" loading="lazy" decoding="async">
-        <img class="c2" src="img/tower-480.webp" width="480" height="360" alt="بيت صنعاني تقليدي بزخارفه البيضاء" loading="lazy" decoding="async">
+        <img class="c2" src="img/girl2-280.webp" width="280" height="337" alt="طالبة من مدارس دار الأرقم في الفصل" loading="lazy" decoding="async">
         <img class="c3" src="img/desk-420.webp" width="420" height="269" alt="كتب وأقلام ملونة على طاولة الدراسة" loading="lazy" decoding="async">
       </div>
       <div class="about-text rv" style="--d:1">
@@ -364,11 +375,21 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       </div>
       <div class="contact">
         <div class="card rv">
-          <h3>عنوان المدرسة</h3>
-          <p>يسعدنا استقبالكم خلال أيام الدوام الرسمي.</p>
-          <div class="addr"><span class="dot"><svg class="ico"><use href="#i-pin"/></svg></span><span><b>صنعاء – بيت بوس</b><span>جولة سد كمران</span></span></div>
-          <div class="map-pic"><img src="img/sanaa-1280.webp" srcset="img/sanaa-640.webp 640w, img/sanaa-1280.webp 1280w" sizes="(max-width: 900px) 90vw, 520px" width="1280" height="843" alt="منظر عام لمدينة صنعاء" loading="lazy" decoding="async"></div>
-          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%AC%D9%88%D9%84%D8%A9+%D8%B3%D8%AF+%D9%83%D9%85%D8%B1%D8%A7%D9%86+%D8%A8%D9%8A%D8%AA+%D8%A8%D9%88%D8%B3+%D8%B5%D9%86%D8%B9%D8%A7%D8%A1" target="_blank" rel="noopener"><svg class="ico"><use href="#i-map"/></svg>افتح على خرائط Google</a>
+          <h3>فروع المدرسة</h3>
+          <p>فرعان متجاوران في صنعاء – بيت بوس، قرب جولة سد كمران.</p>
+          <div class="branches" role="group" aria-label="اختر الفرع لعرضه على الخريطة">
+            <div class="branch" data-q="15.2761885,44.2057537" aria-pressed="true" role="button" tabindex="0">
+              <span class="dot"><svg class="ico"><use href="#i-pin"/></svg></span>
+              <span class="branch-txt"><b>فرع البنات</b><span>مدارس دار الأرقم – قسم البنات</span></span>
+              <a class="dir" href="https://maps.app.goo.gl/q6C5baMPFaGnXmRt5" target="_blank" rel="noopener" aria-label="الاتجاهات إلى فرع البنات على خرائط Google">الاتجاهات<svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="branch" data-q="15.2756952,44.2089207" aria-pressed="false" role="button" tabindex="0">
+              <span class="dot"><svg class="ico"><use href="#i-pin"/></svg></span>
+              <span class="branch-txt"><b>فرع البنين</b><span>مدارس دار الأرقم – قسم البنين</span></span>
+              <a class="dir" href="https://maps.app.goo.gl/LySQMSwA63SnqKcG6" target="_blank" rel="noopener" aria-label="الاتجاهات إلى فرع البنين على خرائط Google">الاتجاهات<svg class="ico"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+          <div class="map"><iframe id="map" title="خريطة موقع فرع البنات" data-src="https://www.google.com/maps/embed?origin=mfe&amp;pb=!1m3!2m1!1s15.2761885,44.2057537!6i17!3m1!1sar!5m1!1sar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         </div>
         <div class="card rv" style="--d:1">
           <h3>حساباتنا الرسمية</h3>
@@ -401,13 +422,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       <ul><li><a href="https://www.facebook.com/share/1A8s54tuJy/" target="_blank" rel="noopener">فيسبوك</a></li><li><a href="https://instagram.com/daralarqamsschool" target="_blank" rel="noopener">إنستغرام</a></li><li><a href="https://youtube.com/@daralarqamsschool" target="_blank" rel="noopener">يوتيوب</a></li><li><a href="https://x.com/Darar2008Mdars" target="_blank" rel="noopener">إكس</a></li><li><a href="https://www.tiktok.com/@daralkokhmn" target="_blank" rel="noopener">تيك توك</a></li></ul>
     </div>
     <div>
-      <h4>العنوان</h4>
-      <ul><li><a href="#contact">صنعاء – بيت بوس<br>جولة سد كمران</a></li></ul>
+      <h4>فروعنا</h4>
+      <ul><li><a href="https://maps.app.goo.gl/q6C5baMPFaGnXmRt5" target="_blank" rel="noopener">فرع البنات – بيت بوس</a></li><li><a href="https://maps.app.goo.gl/LySQMSwA63SnqKcG6" target="_blank" rel="noopener">فرع البنين – بيت بوس</a></li></ul>
     </div>
   </div>
   <div class="wrap ftr-bot">
     <span>© <span id="yr">2026</span> مدارس دار الأرقم الأهلية. جميع الحقوق محفوظة.</span>
-    <span>صور صنعاء: Hamza Shiban و Dan from Brussels عبر ويكيميديا (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener license">CC BY-SA 3.0</a> / <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener license">2.0</a>)</span>
   </div>
 </footer>
 
@@ -426,6 +446,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.1});
     rv.forEach(function(el){io.observe(el)});
   } else rv.forEach(function(el){el.classList.add('in')});
+  var map=d.getElementById('map'),brs=d.querySelectorAll('.branch');
+  function loadMap(){if(map&&!map.src)map.src=map.dataset.src}
+  if('IntersectionObserver' in window){var mo=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadMap();mo.disconnect()}},{rootMargin:'300px'});mo.observe(map)}else loadMap();
+  brs.forEach(function(b){
+    function pick(e){if(e.target.closest('.dir'))return;brs.forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+      map.src='https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s'+b.dataset.q+'!6i17!3m1!1sar!5m1!1sar';map.title='خريطة موقع '+b.querySelector('b').textContent}
+    b.addEventListener('click',pick);
+    b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+  });
   var status=d.getElementById('status');
   function copyText(v){
     if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(v);
