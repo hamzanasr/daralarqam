@@ -119,13 +119,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 /* features */
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.feat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.feat{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
 .feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent}
-.feat .dot{width:52px;height:52px;border-radius:16px;background:var(--wine-50);color:var(--wine);margin-bottom:20px}
-.feat .dot .ico{width:26px;height:26px}
-.feat:nth-child(even) .dot{background:var(--gold-50);color:var(--gold-700)}
-.feat h3{font-size:19px;font-weight:700;line-height:1.4}
-.feat p{margin-top:8px;color:var(--muted);font-size:15.5px;line-height:1.7}
+.feat-img{aspect-ratio:4/3;overflow:hidden;background:var(--bg-alt)}
+.feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.feat:hover .feat-img img{transform:scale(1.05)}
+.feat-body{position:relative;padding:34px 22px 24px}
+.feat .dot{position:absolute;top:-26px;right:20px;width:52px;height:52px;border-radius:16px;background:var(--wine);color:#fff;box-shadow:0 6px 16px rgba(146,0,57,.3)}
+.feat .dot .ico{width:24px;height:24px}
+.feat:nth-child(even) .dot{background:var(--gold);color:var(--wine-900);box-shadow:0 6px 16px rgba(245,189,24,.35)}
+.feat h3{font-size:18.5px;font-weight:700;line-height:1.45}
+.feat p{margin-top:8px;color:var(--muted);font-size:15.5px;line-height:1.75}
 
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
@@ -138,6 +142,24 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .checks{margin-top:26px;display:grid;gap:12px}
 .checks li{display:flex;gap:12px;align-items:center;font-weight:600}
 .checks .ico{width:26px;height:26px;color:#fff;background:var(--wine);border-radius:50%;padding:5px;stroke-width:2.6}
+
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g-item{display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2;background:var(--bg-alt);box-shadow:var(--shadow);cursor:zoom-in}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.g-item:hover img{transform:scale(1.04)}
+.lb{max-width:none;max-height:none;width:100%;height:100%;margin:0;padding:16px;border:0;background:rgba(20,6,12,.92);color:#fff}
+.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lb::backdrop{background:transparent}
+.lb img{max-width:min(100%,1100px);max-height:80vh;width:auto;height:auto;border-radius:var(--r-sm)}
+.lb-cap{font-size:16px;text-align:center;color:#f3dbe4}
+.lb-close,.lb-nav{position:absolute;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;transition:background-color .2s}
+.lb-close:hover,.lb-nav:hover{background:rgba(255,255,255,.24)}
+.lb-close{top:16px;left:16px}
+.lb-nav{top:50%;transform:translateY(-50%)}
+.lb-prev{right:16px}
+.lb-next{left:16px;transform:translateY(-50%) scaleX(-1)}
 
 /* payment */
 .pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -263,6 +285,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 /* responsive */
 @media (max-width:1024px){
   .grid4,.pay-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
   .ftr-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:1100px){
@@ -289,6 +312,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   .float{padding:10px 14px;font-size:13px}
   .float-b{display:none}
   .grid4,.pay-grid{grid-template-columns:1fr}
+  .gallery{gap:10px}
+  .lb-nav{top:auto;bottom:16px;transform:none}
+  .lb-next{transform:scaleX(-1)}
   .pay-grid{gap:12px}
   .branch{flex-wrap:wrap}
   .app-list,.t-list{grid-template-columns:1fr}
@@ -324,6 +350,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M15 8l2 2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
 </svg>
 
@@ -337,6 +365,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     <nav class="menu" id="menu" aria-label="القائمة الرئيسية">
       <a href="#features">مميزاتنا</a>
       <a href="#about">من نحن</a>
+      <a href="#gallery">معرض الصور</a>
       <a href="#pay">دفع الرسوم</a>
       <a href="#app">تطبيق ولي الأمر</a>
       <a href="#teachers">بوابة المعلمين</a>
@@ -361,7 +390,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
         <div class="facts rv" style="--d:4">
           <div class="fact"><span class="dot"><svg class="ico"><use href="#i-book"/></svg></span><span><b>تعليم متميز</b><small>عناية ومتابعة مستمرة</small></span></div>
           <div class="fact"><span class="dot"><svg class="ico"><use href="#i-shield"/></svg></span><span><b>إشراف تربوي</b><small>طوال اليوم الدراسي</small></span></div>
-          <div class="fact"><span class="dot"><svg class="ico"><use href="#i-wallet"/></svg></span><span><b>7 محافظ للدفع</b><small>انسخ الرقم بلمسة</small></span></div>
+          <div class="fact"><span class="dot"><svg class="ico"><use href="#i-users"/></svg></span><span><b>فرعان مستقلان</b><small>للبنات وللبنين</small></span></div>
         </div>
       </div>
       <div class="hero-media rv" style="--d:2">
@@ -377,13 +406,25 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       <div class="sec-head center rv">
         <span class="kicker">لماذا دار الأرقم؟</span>
         <h2 id="features-h">ما يميّز مدارسنا</h2>
-        <p>نعمل كل يوم على أربعة أسس، في الفصل وفي الساحة ومع الأسرة.</p>
+        <p>أربعة أسس نبني عليها يومنا الدراسي، في الفصل وفي الساحة ومع الأسرة.</p>
       </div>
       <div class="grid4">
-        <article class="feat rv"><span class="dot"><svg class="ico"><use href="#i-book"/></svg></span><h3>تعليم عالي الجودة</h3><p>دروس تُقدَّم بعناية، ومتابعة مستمرة لمستوى كل طالب حتى يتقن ما يتعلّمه.</p></article>
-        <article class="feat rv" style="--d:1"><span class="dot"><svg class="ico"><use href="#i-shield"/></svg></span><h3>إشراف تربوي متكامل</h3><p>معلمون ومشرفون يرافقون الطالب في سلوكه ودراسته طوال اليوم الدراسي.</p></article>
-        <article class="feat rv" style="--d:2"><span class="dot"><svg class="ico"><use href="#i-heart"/></svg></span><h3>قيم وهوية</h3><p>نغرس الأخلاق الإسلامية والاعتزاز بالهوية اليمنية في كل حصة ونشاط.</p></article>
-        <article class="feat rv" style="--d:3"><span class="dot"><svg class="ico"><use href="#i-users"/></svg></span><h3>شراكة مع الأسرة</h3><p>تواصل مستمر مع أولياء الأمور عبر صفحاتنا الرسمية وأخبار المدرسة أولاً بأول.</p></article>
+        <article class="feat rv">
+          <div class="feat-img"><img src="img/f-quality-400.webp" srcset="img/f-quality-400.webp 400w, img/f-quality-640.webp 640w" sizes="(max-width: 560px) 90vw, (max-width: 1024px) 45vw, 280px" width="400" height="300" alt="طالبان من مدارس دار الأرقم في الفصل" loading="lazy" decoding="async"></div>
+          <div class="feat-body"><span class="dot"><svg class="ico"><use href="#i-book"/></svg></span><h3>تعليم عالي الجودة</h3><p>بإشراف تربوي متكامل: دروس تُقدَّم بعناية، ومتابعة مستمرة لمستوى كل طالب حتى يتقن ما يتعلّمه.</p></div>
+        </article>
+        <article class="feat rv" style="--d:1">
+          <div class="feat-img"><img src="img/f-values-400.webp" srcset="img/f-values-400.webp 400w, img/f-values-640.webp 640w" sizes="(max-width: 560px) 90vw, (max-width: 1024px) 45vw, 280px" width="400" height="300" alt="طالبتان مبتسمتان في الفصل" loading="lazy" decoding="async"></div>
+          <div class="feat-body"><span class="dot"><svg class="ico"><use href="#i-heart"/></svg></span><h3>غرس قيم وفق البوصلة القرآنية</h3><p>نربّي أبناءنا على أخلاق القرآن وقيمه، لتكون بوصلتهم في العلم والسلوك.</p></div>
+        </article>
+        <article class="feat rv" style="--d:2">
+          <div class="feat-img"><img src="img/f-family-400.webp" srcset="img/f-family-400.webp 400w, img/f-family-640.webp 640w" sizes="(max-width: 560px) 90vw, (max-width: 1024px) 45vw, 280px" width="400" height="300" alt="طالب مع والديه يتابعون دروسه" loading="lazy" decoding="async"></div>
+          <div class="feat-body"><span class="dot"><svg class="ico"><use href="#i-users"/></svg></span><h3>شراكة فاعلة مع الأسرة</h3><p>الأسرة شريك أساسي؛ نتواصل معها باستمرار ونتابع معاً تقدّم كل طالب.</p></div>
+        </article>
+        <article class="feat rv" style="--d:3">
+          <div class="feat-img"><img src="img/f-env-400.webp" srcset="img/f-env-400.webp 400w, img/f-env-640.webp 640w" sizes="(max-width: 560px) 90vw, (max-width: 1024px) 45vw, 280px" width="400" height="300" alt="طالبتان بالحجاب الأبيض في الفصل" loading="lazy" decoding="async"></div>
+          <div class="feat-body"><span class="dot"><svg class="ico"><use href="#i-shield"/></svg></span><h3>بيئة تعليمية ملائمة</h3><p>استقلالية تامة للبنات عن البنين من الصف الأول الأساسي، في بيئة آمنة ومريحة.</p></div>
+        </article>
       </div>
     </div>
   </section>
@@ -392,8 +433,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     <div class="wrap about">
       <div class="collage rv">
         <img class="c1" src="img/girls-550.webp" srcset="img/girls-420.webp 420w, img/girls-550.webp 550w" sizes="(max-width: 900px) 50vw, 300px" width="550" height="642" alt="طالبتان من مدارس دار الأرقم في الفصل" loading="lazy" decoding="async">
-        <img class="c2" src="img/girl2-280.webp" width="280" height="337" alt="طالبة من مدارس دار الأرقم في الفصل" loading="lazy" decoding="async">
-        <img class="c3" src="img/desk-420.webp" width="420" height="269" alt="كتب وأقلام ملونة على طاولة الدراسة" loading="lazy" decoding="async">
+        <img class="c2" src="img/f-quality-400.webp" width="400" height="300" alt="طلاب من مدارس دار الأرقم في الفصل" loading="lazy" decoding="async">
+        <img class="c3" src="img/f-env-400.webp" width="400" height="300" alt="طالبات من مدارس دار الأرقم في الفصل" loading="lazy" decoding="async">
       </div>
       <div class="about-text rv" style="--d:1">
         <span class="kicker">من نحن</span>
@@ -402,12 +443,39 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
         <p>ومن هذا الاسم أخذنا رسالتنا: أن تكون المدرسة بيتاً ثانياً يتعلّم فيه الطالب العلم ويتربّى على القيم معاً، في صنعاء – بيت بوس عند جولة سد كمران.</p>
         <ul class="checks">
           <li><svg class="ico"><use href="#i-check"/></svg>متابعة فردية لكل طالب وطالبة</li>
-          <li><svg class="ico"><use href="#i-check"/></svg>بيئة تعليمية آمنة ومحفّزة</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>استقلالية تامة للبنات عن البنين من الصف الأول</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>تربية على القيم وفق البوصلة القرآنية</li>
           <li><svg class="ico"><use href="#i-check"/></svg>تواصل مفتوح ومستمر مع الأسرة</li>
         </ul>
       </div>
     </div>
   </section>
+
+  <section class="sec" id="gallery" aria-labelledby="gallery-h">
+    <div class="wrap">
+      <div class="sec-head center rv">
+        <span class="kicker">معرض الصور</span>
+        <h2 id="gallery-h">من رسائل مدارسنا</h2>
+        <p>اضغط على أي صورة لعرضها بالحجم الكامل.</p>
+      </div>
+      <div class="gallery">
+        <button class="g-item rv" style="--d:0" type="button" data-full="img/p-quality-girls-1280.webp" aria-label="عرض الصورة: تعليم عالي الجودة بإشراف تربوي متكامل – البنات"><img src="img/p-quality-girls-480.webp" width="480" height="320" alt="تعليم عالي الجودة بإشراف تربوي متكامل – البنات" loading="lazy" decoding="async"></button>
+        <button class="g-item rv" style="--d:1" type="button" data-full="img/p-quality-boys-1280.webp" aria-label="عرض الصورة: تعليم عالي الجودة بإشراف تربوي متكامل – البنين"><img src="img/p-quality-boys-480.webp" width="480" height="320" alt="تعليم عالي الجودة بإشراف تربوي متكامل – البنين" loading="lazy" decoding="async"></button>
+        <button class="g-item rv" style="--d:2" type="button" data-full="img/p-values-girls-1280.webp" aria-label="عرض الصورة: غرس قيم وفق البوصلة القرآنية – البنات"><img src="img/p-values-girls-480.webp" width="480" height="320" alt="غرس قيم وفق البوصلة القرآنية – البنات" loading="lazy" decoding="async"></button>
+        <button class="g-item rv" style="--d:0" type="button" data-full="img/p-values-boys-1280.webp" aria-label="عرض الصورة: غرس قيم وفق البوصلة القرآنية – البنين"><img src="img/p-values-boys-480.webp" width="480" height="320" alt="غرس قيم وفق البوصلة القرآنية – البنين" loading="lazy" decoding="async"></button>
+        <button class="g-item rv" style="--d:1" type="button" data-full="img/p-family-1280.webp" aria-label="عرض الصورة: شراكة فاعلة مع الأسرة"><img src="img/p-family-480.webp" width="480" height="320" alt="شراكة فاعلة مع الأسرة" loading="lazy" decoding="async"></button>
+        <button class="g-item rv" style="--d:2" type="button" data-full="img/p-env-1280.webp" aria-label="عرض الصورة: بيئة تعليمية ملائمة: استقلالية تامة للبنات عن البنين"><img src="img/p-env-480.webp" width="480" height="320" alt="بيئة تعليمية ملائمة: استقلالية تامة للبنات عن البنين" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lb" id="lb" aria-label="عرض الصورة">
+    <button class="lb-close" type="button" aria-label="إغلاق"><svg class="ico"><use href="#i-x"/></svg></button>
+    <button class="lb-nav lb-prev" type="button" aria-label="الصورة السابقة"><svg class="ico"><use href="#i-chev"/></svg></button>
+    <img id="lb-img" alt="" width="1280" height="853">
+    <button class="lb-nav lb-next" type="button" aria-label="الصورة التالية"><svg class="ico"><use href="#i-chev"/></svg></button>
+    <p class="lb-cap" id="lb-cap"></p>
+  </dialog>
 
   <section class="sec" id="pay" aria-labelledby="pay-h">
     <div class="wrap">
@@ -505,7 +573,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       <div class="contact">
         <div class="card rv">
           <h3>فروع المدرسة</h3>
-          <p>فرعان متجاوران في صنعاء – بيت بوس، قرب جولة سد كمران.</p>
+          <p>فرع مستقل للبنات وآخر للبنين من الصف الأول الأساسي، في صنعاء – بيت بوس قرب جولة سد كمران.</p>
           <div class="branches" role="group" aria-label="اختر الفرع لعرضه على الخريطة">
             <div class="branch" data-q="15.2761885,44.2057537" aria-pressed="true" role="button" tabindex="0">
               <span class="dot"><svg class="ico"><use href="#i-pin"/></svg></span>
@@ -544,7 +612,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     </div>
     <div>
       <h4>روابط سريعة</h4>
-      <ul><li><a href="#features">مميزاتنا</a></li><li><a href="#about">من نحن</a></li><li><a href="#pay">دفع الرسوم</a></li><li><a href="#app">تطبيق ولي الأمر</a></li><li><a href="#teachers">بوابة المعلمين</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
+      <ul><li><a href="#features">مميزاتنا</a></li><li><a href="#about">من نحن</a></li><li><a href="#gallery">معرض الصور</a></li><li><a href="#pay">دفع الرسوم</a></li><li><a href="#app">تطبيق ولي الأمر</a></li><li><a href="#teachers">بوابة المعلمين</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
     </div>
     <div>
       <h4>تابعونا</h4>
@@ -584,6 +652,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     b.addEventListener('click',pick);
     b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
   });
+  var lb=d.getElementById('lb'),lbImg=d.getElementById('lb-img'),lbCap=d.getElementById('lb-cap'),gi=[].slice.call(d.querySelectorAll('.g-item')),cur=0;
+  function show(i){cur=(i+gi.length)%gi.length;var b=gi[cur],im=b.querySelector('img');lbImg.src=b.dataset.full;lbImg.alt=im.alt;lbCap.textContent=im.alt}
+  if(lb&&lb.showModal){
+    gi.forEach(function(b,i){b.addEventListener('click',function(){show(i);lb.showModal()})});
+    lb.querySelector('.lb-close').addEventListener('click',function(){lb.close()});
+    lb.querySelector('.lb-prev').addEventListener('click',function(){show(cur-1)});
+    lb.querySelector('.lb-next').addEventListener('click',function(){show(cur+1)});
+    lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
+    lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(cur-1);if(e.key==='ArrowLeft')show(cur+1)});
+  } else gi.forEach(function(b){b.addEventListener('click',function(){location.href=b.dataset.full})});
   var status=d.getElementById('status');
   function copyText(v){
     if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(v);
