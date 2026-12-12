@@ -1,0 +1,8 @@
+# مصادر خام لا تُنشر
+*.zip
+*.pdf
+WhatsApp*
+/logo.png
+/assets/
+.taste-skill/
+.claude/

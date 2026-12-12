@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hamzanasr.github.io/daralarqam/sitemap.xml
