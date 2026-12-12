@@ -173,7 +173,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 
 /* payment */
 .pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.wallet{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:start;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.wallet{display:flex;flex-direction:column;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
 .wallet:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:transparent}
 .wallet-top{display:flex;align-items:center;gap:12px}
 .wallet .badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff;background:var(--wine);flex:none}
@@ -181,14 +181,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .wallet-name{font-weight:700;font-size:16.5px;line-height:1.35}
 .wallet-name small{display:block;font-weight:400;font-size:13.5px;color:var(--muted)}
 .wallet-num{font-weight:700;font-size:26px;letter-spacing:.04em;color:var(--ink);text-align:right}
-.copy{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:999px;background:var(--wine-50);color:var(--wine);font-weight:600;font-size:15px;transition:background-color .2s,color .2s}
-.wallet:hover .copy{background:var(--wine);color:#fff}
-.copy .ico{width:18px;height:18px}
+.w-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.copy,.w-open{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:999px;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background-color .2s,color .2s}
+.copy{background:var(--wine);color:#fff}
+.copy:hover{background:var(--wine-700)}
+.w-open{background:var(--wine-50);color:var(--wine)}
+.w-open:hover{background:var(--wine-100)}
+
+.copy .ico,.w-open .ico{width:17px;height:17px}
 .wallet.done .copy{background:#1f8a4c;color:#fff}
-.pay-help{display:flex;flex-direction:column;justify-content:center;gap:10px;border-radius:var(--r);padding:22px;background:var(--wine);color:#fff}
+.pay-help{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;border-radius:var(--r);padding:22px;background:var(--wine);color:#fff}
 .pay-help .ico{width:30px;height:30px;color:var(--gold)}
 .pay-help b{font-size:17px}
 .pay-help p{font-size:14.5px;line-height:1.7;color:#f3dbe4}
+.pay-link{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 18px;border-radius:999px;background:var(--gold);color:var(--wine-900);font-weight:700;font-size:15px;transition:background-color .2s}
+.pay-link:hover{background:#ffd24a}
+.pay-link .ico{width:17px;height:17px}
 
 
 /* parent app */
@@ -330,7 +338,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   .map{aspect-ratio:4/3.4}
   .wallet{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 10px;padding:16px}
   .wallet-num{font-size:22px}
-  .copy{grid-column:1/-1;height:40px}
+  .w-acts{grid-column:1/-1}
+  .pay-help{grid-column:auto}
   .ftr-grid{grid-template-columns:1fr}
   .ftr-grid{text-align:center;gap:32px}
   .ftr p{margin-inline:auto}
@@ -497,17 +506,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       <div class="sec-head center rv">
         <span class="kicker">دفع الرسوم</span>
         <h2 id="pay-h">المحافظ المالية للمدرسة</h2>
-        <p>اضغط على أي محفظة لنسخ رقمها مباشرة، ثم ادفع من تطبيق محفظتك.</p>
+        <p>انسخ رقم المحفظة، ثم افتح تطبيقها وأكمل التحويل باسم «مدرسة دار الأرقم».</p>
       </div>
       <div class="pay-grid">
-        <button class="wallet rv" type="button" data-n="1700660"><span class="wallet-top"><span class="badge">ك</span><span class="wallet-name">الكريمي<small>أم فلوس</small></span></span><span class="wallet-num num">1700660</span><span class="copy"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></span></button>
-        <button class="wallet rv" style="--d:1" type="button" data-n="3014459811"><span class="wallet-top"><span class="badge">ك</span><span class="wallet-name">الكريمي<small>رقم الحساب</small></span></span><span class="wallet-num num">3014459811</span><span class="copy"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></span></button>
-        <button class="wallet rv" style="--d:2" type="button" data-n="923012"><span class="wallet-top"><span class="badge">م</span><span class="wallet-name">موبايل موني<small>نقطة</small></span></span><span class="wallet-num num">923012</span><span class="copy"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></span></button>
-        <button class="wallet rv" style="--d:3" type="button" data-n="513488"><span class="wallet-top"><span class="badge">ج</span><span class="wallet-name">محفظة جيب<small>نقطة</small></span></span><span class="wallet-num num">513488</span><span class="copy"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></span></button>
-        <button class="wallet rv" type="button" data-n="513488"><span class="wallet-top"><span class="badge">ك</span><span class="wallet-name">كاش<small>نقطة</small></span></span><span class="wallet-num num">513488</span><span class="copy"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></span></button>
-        <button class="wallet rv" style="--d:1" type="button" data-n="183381"><span class="wallet-top"><span class="badge">و</span><span class="wallet-name">ون كاش<small>OneCash – نقطة</small></span></span><span class="wallet-num num">183381</span><span class="copy"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></span></button>
-        <button class="wallet rv" style="--d:2" type="button" data-n="498705"><span class="wallet-top"><span class="badge">ف</span><span class="wallet-name">فلوسك<small>نقطة</small></span></span><span class="wallet-num num">498705</span><span class="copy"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></span></button>
-        <div class="pay-help rv" style="--d:3"><svg class="ico"><use href="#i-info"/></svg><b>بعد التحويل</b><p>احتفظوا بإشعار العملية، واكتبوا اسم الطالب وصفّه في ملاحظة التحويل لتسهيل المتابعة.</p></div>
+        <div class="wallet rv" data-n="1700660"><span class="wallet-top"><span class="badge">ك</span><span class="wallet-name">كريمي جوال / كاش<small>أم فلوس – رقم النقطة</small></span></span><span class="wallet-num num">1700660</span><span class="w-acts"><button class="copy" type="button" aria-label="نسخ رقم كريمي جوال / كاش 1700660"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></button><a class="w-open" href="https://play.google.com/store/apps/details?id=com.KuraimiBank" target="_blank" rel="noopener" aria-label="فتح تطبيق كريمي جوال / كاش"><svg class="ico"><use href="#i-arrow"/></svg><span>فتح المحفظة</span></a></span></div>
+        <div class="wallet rv" style="--d:1" data-n="3014459811"><span class="wallet-top"><span class="badge">ك</span><span class="wallet-name">كريمي جوال / كاش<small>رقم الحساب</small></span></span><span class="wallet-num num">3014459811</span><span class="w-acts"><button class="copy" type="button" aria-label="نسخ رقم كريمي جوال / كاش 3014459811"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></button><a class="w-open" href="https://play.google.com/store/apps/details?id=com.KuraimiBank" target="_blank" rel="noopener" aria-label="فتح تطبيق كريمي جوال / كاش"><svg class="ico"><use href="#i-arrow"/></svg><span>فتح المحفظة</span></a></span></div>
+        <div class="wallet rv" style="--d:2" data-n="923012"><span class="wallet-top"><span class="badge">م</span><span class="wallet-name">موبايل موني<small>رقم النقطة</small></span></span><span class="wallet-num num">923012</span><span class="w-acts"><button class="copy" type="button" aria-label="نسخ رقم موبايل موني 923012"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></button><a class="w-open" href="https://play.google.com/store/apps/details?id=cac.mobilemoney.app" target="_blank" rel="noopener" aria-label="فتح تطبيق موبايل موني"><svg class="ico"><use href="#i-arrow"/></svg><span>فتح المحفظة</span></a></span></div>
+        <div class="wallet rv" style="--d:3" data-n="513488"><span class="wallet-top"><span class="badge">ج</span><span class="wallet-name">محفظة جيب<small>رقم النقطة</small></span></span><span class="wallet-num num">513488</span><span class="w-acts"><button class="copy" type="button" aria-label="نسخ رقم محفظة جيب 513488"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></button><a class="w-open" href="https://play.google.com/store/apps/details?id=com.ahd.jaib" target="_blank" rel="noopener" aria-label="فتح تطبيق محفظة جيب"><svg class="ico"><use href="#i-arrow"/></svg><span>فتح المحفظة</span></a></span></div>
+        <div class="wallet rv" data-n="183381"><span class="wallet-top"><span class="badge">و</span><span class="wallet-name">محفظة ون كاش<small>OneCash – رقم النقطة</small></span></span><span class="wallet-num num">183381</span><span class="w-acts"><button class="copy" type="button" aria-label="نسخ رقم محفظة ون كاش 183381"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></button><a class="w-open" href="https://play.google.com/store/apps/details?id=com.one.onecustomer" target="_blank" rel="noopener" aria-label="فتح تطبيق محفظة ون كاش"><svg class="ico"><use href="#i-arrow"/></svg><span>فتح المحفظة</span></a></span></div>
+        <div class="wallet rv" style="--d:1" data-n="498705"><span class="wallet-top"><span class="badge">ف</span><span class="wallet-name">محفظة فلوسك<small>رقم النقطة</small></span></span><span class="wallet-num num">498705</span><span class="w-acts"><button class="copy" type="button" aria-label="نسخ رقم محفظة فلوسك 498705"><svg class="ico"><use href="#i-copy"/></svg><span>نسخ الرقم</span></button><a class="w-open" href="https://play.google.com/store/apps/details?id=co.ysys.floosak" target="_blank" rel="noopener" aria-label="فتح تطبيق محفظة فلوسك"><svg class="ico"><use href="#i-arrow"/></svg><span>فتح المحفظة</span></a></span></div>
+        <div class="pay-help rv" style="--d:2"><svg class="ico"><use href="#i-info"/></svg><b>بعد التحويل</b><p>احتفظوا بإشعار العملية، واكتبوا اسم الطالب وصفّه في ملاحظة التحويل لتسهيل المتابعة.</p><a class="pay-link" href="https://tkamml.com/pay/800273" target="_blank" rel="noopener">صفحة الدفع الإلكتروني للمدرسة<svg class="ico"><use href="#i-arrow"/></svg></a></div>
       </div>
       <p class="sr" id="status" role="status" aria-live="polite"></p>
     </div>
@@ -673,13 +681,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     return new Promise(function(res,rej){var t=d.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';d.body.appendChild(t);t.select();var ok=false;try{ok=d.execCommand('copy')}catch(e){}t.remove();ok?res():rej()});
   }
   d.querySelectorAll('.wallet').forEach(function(w){
-    var label=w.querySelector('.copy span'),use=w.querySelector('.copy use');
-    w.addEventListener('click',function(){
+    var btn=w.querySelector('.copy'),label=btn.querySelector('span'),use=btn.querySelector('use');
+    btn.addEventListener('click',function(){
       var v=w.dataset.n;
       copyText(v).then(function(){
         w.classList.add('done');label.textContent='تم النسخ';use.setAttribute('href','#i-check');status.textContent='تم نسخ الرقم '+v;
         clearTimeout(w._t);w._t=setTimeout(function(){w.classList.remove('done');label.textContent='نسخ الرقم';use.setAttribute('href','#i-copy')},2200);
-      },function(){label.textContent='الرقم: '+v});
+      },function(){label.textContent=v});
     });
   });
 })();
