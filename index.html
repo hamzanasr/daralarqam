@@ -178,6 +178,27 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .app-media{align-self:end;justify-self:center;width:min(100%,420px)}
 .app-media img{width:100%;border-radius:var(--r) var(--r) 0 0}
 
+
+/* teachers */
+#teachers{padding-top:0}
+.t-card{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,4vw,56px);align-items:center;background:var(--bg-alt);border-radius:var(--r-lg);padding:clamp(28px,5vw,56px)}
+.t-card .kicker{background:#fff}
+.t-text > p{margin-top:12px;color:var(--muted);font-size:18px}
+.t-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-top:24px}
+.t-list li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;line-height:1.5}
+.t-list .ico{width:24px;height:24px;color:#fff;background:var(--wine);border-radius:50%;padding:5px;stroke-width:2.8}
+.t-actions{display:grid;gap:14px}
+.t-tile{display:flex;align-items:center;gap:14px;padding:18px;border-radius:var(--r);background:#fff;box-shadow:var(--shadow);transition:transform .2s var(--ease),box-shadow .2s}
+.t-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.t-tile .dot{width:52px;height:52px;border-radius:16px;background:var(--gold-50)}
+.t-tile .dot svg{width:26px;height:26px}
+.t-web{background:var(--wine);color:#fff}
+.t-web .dot{background:rgba(255,255,255,.14);color:#fff}
+.t-tile-txt b{display:block;font-size:17px;line-height:1.35}
+.t-tile-txt small{display:block;font-size:13.5px;color:var(--muted)}
+.t-web .t-tile-txt small{color:#f3dbe4}
+.t-tile .arrow{margin-inline-start:auto;width:20px;height:20px;opacity:.7}
+
 /* contact */
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,3.5vw,40px)}
@@ -235,16 +256,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   .grid4,.pay-grid{grid-template-columns:repeat(2,1fr)}
   .ftr-grid{grid-template-columns:1fr 1fr}
 }
-@media (max-width:900px){
+@media (max-width:1100px){
   .menu{position:absolute;top:76px;inset-inline:0;flex-direction:column;align-items:stretch;gap:2px;padding:12px var(--pad) 20px;background:#fff;box-shadow:0 12px 24px rgba(61,0,24,.08);display:none}
   .menu.open{display:flex}
   .menu a{padding:12px 14px;font-size:16.5px}
   .burger{display:inline-flex}
+  .hdr-in{gap:12px}
+  .hdr .btn{margin-inline-start:auto}
+}
+@media (max-width:900px){
   .hdr .btn{display:none}
   .hero-in{grid-template-columns:1fr}
   .hero-media{width:min(100%,420px)}
   .float-a{right:-8px}.float-b{left:-8px}
-  .about,.contact,.app-card{grid-template-columns:1fr}
+  .about,.contact,.app-card,.t-card{grid-template-columns:1fr}
   .app-media{width:min(100%,340px)}
 }
 @media (max-width:560px){
@@ -257,7 +282,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   .grid4,.pay-grid{grid-template-columns:1fr}
   .pay-grid{gap:12px}
   .branch{flex-wrap:wrap}
-  .app-list{grid-template-columns:1fr}
+  .app-list,.t-list{grid-template-columns:1fr}
   .store{flex:1 1 100%;justify-content:center}
   .dir{flex:1 1 100%;justify-content:center;margin-inline-start:0}
   .map{aspect-ratio:4/3.4}
@@ -285,6 +310,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   <symbol id="i-map" viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4z"/><path d="M8 2v16M16 6v16"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
 </svg>
 
@@ -300,6 +326,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       <a href="#about">من نحن</a>
       <a href="#pay">دفع الرسوم</a>
       <a href="#app">تطبيق ولي الأمر</a>
+      <a href="#teachers">بوابة المعلمين</a>
       <a href="#contact">تواصل معنا</a>
     </nav>
     <a class="btn btn-primary" href="#pay"><svg class="ico"><use href="#i-wallet"/></svg>دفع الرسوم</a>
@@ -415,6 +442,38 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     </div>
   </section>
 
+  <section class="sec" id="teachers" aria-labelledby="teachers-h">
+    <div class="wrap">
+      <div class="t-card">
+        <div class="t-text rv">
+          <span class="kicker">بوابة المعلمين</span>
+          <h2 id="teachers-h">منصة المعلم الإلكترونية</h2>
+          <p>كل ما يحتاجه المعلم لإدارة صفوفه في مكان واحد، من المتصفح أو من الجوال.</p>
+          <ul class="t-list">
+            <li><svg class="ico"><use href="#i-check"/></svg>رفع الدروس والخطط الدراسية بسهولة</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>إدخال ونشر الواجبات للطلاب وأولياء الأمور</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>إرسال الإشعارات والتنبيهات الفورية</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>استعراض تقارير الأداء والحضور والدرجات</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>إدارة السندات والحسابات المالية</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>دعم فني متواصل وتدريب متوفر</li>
+          </ul>
+        </div>
+        <div class="t-actions rv" style="--d:1">
+          <a class="t-tile t-web" href="https://alarqam.smsyemen.com" target="_blank" rel="noopener">
+            <span class="dot"><svg class="ico"><use href="#i-globe"/></svg></span>
+            <span class="t-tile-txt"><b>الدخول عبر الويب</b><small class="num">alarqam.smsyemen.com</small></span>
+            <svg class="ico arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="t-tile" href="https://play.google.com/store/apps/details?id=com.platform.smsyemen" target="_blank" rel="noopener">
+            <span class="dot gp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#fbbc04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.8-2.2c1-.6 1-1.8 0-2.4z"/><path fill="#ea4335" d="M3.6 22.2 13.4 12l3.4 3.4-11.6 6.7c-.6.3-1.2.3-1.6.1z"/><path fill="#4285f4" d="M3.6 1.8c.4-.2 1-.2 1.6.1l11.6 6.7-3.4 3.4z"/></svg></span>
+            <span class="t-tile-txt"><b>تطبيق المعلم لأندرويد</b><small>حمّله من Google Play</small></span>
+            <svg class="ico arrow"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec sec-alt" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <div class="sec-head center rv">
@@ -464,7 +523,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     </div>
     <div>
       <h4>روابط سريعة</h4>
-      <ul><li><a href="#features">مميزاتنا</a></li><li><a href="#about">من نحن</a></li><li><a href="#pay">دفع الرسوم</a></li><li><a href="#app">تطبيق ولي الأمر</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
+      <ul><li><a href="#features">مميزاتنا</a></li><li><a href="#about">من نحن</a></li><li><a href="#pay">دفع الرسوم</a></li><li><a href="#app">تطبيق ولي الأمر</a></li><li><a href="#teachers">بوابة المعلمين</a></li><li><a href="#contact">تواصل معنا</a></li></ul>
     </div>
     <div>
       <h4>تابعونا</h4>
